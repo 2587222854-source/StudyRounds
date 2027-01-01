@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>学习计时 · Mac 版下载</title>
 <meta name="description" content="在 Mac 上记录每轮学习、自动计算休息间隔，扣除走神时间，查看每日总结和每周记录。">
-<link rel="icon" href="icon.png">
+<link rel="icon" href="assets/icon.png">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#142f39;--sea:#087268;--gold:#ffd072;--paper:#f7f9f5;--muted:#4c6268}
@@ -74,7 +74,7 @@ dialog .top{padding:12px 17px}dialog button{font-size:15px;padding:3px 10px;back
 </head>
 <body id="home">
 <header class="container">
-<a class="brand" href="#home"><img src="icon.png" alt="">学习计时</a>
+<a class="brand" href="#home"><img src="assets/icon.png" alt="">学习计时</a>
 <nav><a href="#versions">全部版本</a><a href="#faq">常见问题</a></nav>
 </header>
 <div class="hero">
@@ -84,12 +84,12 @@ dialog .top{padding:12px 17px}dialog button{font-size:15px;padding:3px 10px;back
 <h1>今天，你真正<br><em>学了多久？</em></h1>
 <p class="lead">点一下开始，计时器就退到后台。每轮学了多久、休息了几分钟、走神扣了多少，收工时一眼看清。</p>
 <div class="actions">
-<a class="btn" download href="StudyRounds-1.0.7-macOS-arm64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a>
+<a class="btn" download href="downloads/StudyRounds-1.0.7-macOS-arm64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a>
 <button class="play" id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>看 33 秒演示</button>
 </div>
 <p class="notice">Apple 芯片（M 系列） · macOS 14 及以上 · ZIP 712 KB<br>此版本未经 Apple 公证，系统可能阻止打开。<a href="#install">安装说明</a>　<a href="#versions">历史版本</a></p>
 </div>
-<figure class="show"><div class="window"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><img src="preview.png" width="4040" height="2760" style="height:auto" alt="学习计时的示例记录，今日学习 1 小时 15 分钟，完成 2 轮，休息 8 分钟。"></div></figure>
+<figure class="show"><div class="window"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><img src="assets/preview.png" width="4040" height="2760" style="height:auto" alt="学习计时的示例记录，今日学习 1 小时 15 分钟，完成 2 轮，休息 8 分钟。"></div></figure>
 </main></div>
 <section id="example"><div class="inside">
 <div class="top"><div><div class="label">两轮学习示例</div><h2>坐了 88 分钟，学了多久？</h2></div><div class="total">75<small>分钟</small></div></div>
@@ -102,19 +102,19 @@ dialog .top{padding:12px 17px}dialog button{font-size:15px;padding:3px 10px;back
 </div></section>
 <section class="inside" id="versions">
 <h2>全部版本</h2><p>所有版本均适用于 Apple 芯片和 macOS 14 及以上系统。各版本共用本机记录，旧版可能无法保留新版新增的数据。降级前请先退出应用，备份「资源库」内的 Application Support/StudyRoundsLocal 文件夹。</p>
-<ul><li><strong>v1.0.7 · 最新</strong><span>将「今天」和日期选择放进「历史记录」</span><a href="StudyRounds-1.0.7-macOS-arm64.zip" download aria-label="下载 v1.0.7 Mac 版，712 KB">下载 · 712 KB ↓</a></li><li><strong>v1.0.6</strong><span>支持暂停今日学习，暂停或结束时忽略最后一段休息</span><a href="StudyRounds-1.0.6-macOS-arm64.zip" download aria-label="下载 v1.0.6 Mac 版，699 KB">下载 · 699 KB ↓</a></li><li><strong>v1.0.5</strong><span>手动记录可以展开或收起</span><a href="StudyRounds-1.0.5-macOS-arm64.zip" download aria-label="下载 v1.0.5 Mac 版，675 KB">下载 · 675 KB ↓</a></li><li><strong>v1.0.4</strong><span>新增「结束今日学习」和每日总结</span><a href="StudyRounds-1.0.4-macOS-arm64.zip" download aria-label="下载 v1.0.4 Mac 版，656 KB">下载 · 656 KB ↓</a></li><li><strong>v1.0.3</strong><span>自动记录两轮学习之间的休息</span><a href="StudyRounds-1.0.3-macOS-arm64.zip" download aria-label="下载 v1.0.3 Mac 版，593 KB">下载 · 593 KB ↓</a></li><li><strong>v1.0.2</strong><span>开始学习后自动最小化，后台继续计时</span><a href="StudyRounds-1.0.2-macOS-arm64.zip" download aria-label="下载 v1.0.2 Mac 版，565 KB">下载 · 565 KB ↓</a></li><li><strong>v1.0.1</strong><span>新增走神扣时，每次少算 5 分钟</span><a href="StudyRounds-1.0.1-macOS-arm64.zip" download aria-label="下载 v1.0.1 Mac 版，560 KB">下载 · 560 KB ↓</a></li><li><strong>v1.0.0</strong><span>首版，支持学习计时、手动补记和导出记录</span><a href="StudyRounds-1.0.0-macOS-arm64.zip" download aria-label="下载 v1.0.0 Mac 版，403 KB">下载 · 403 KB ↓</a></li></ul>
-<a href="SHA256SUMS.txt">查看全部安装包的 SHA-256 校验值 ↗</a>
+<ul><li><strong>v1.0.7 · 最新</strong><span>将「今天」和日期选择放进「历史记录」</span><a href="downloads/StudyRounds-1.0.7-macOS-arm64.zip" download aria-label="下载 v1.0.7 Mac 版，712 KB">下载 · 712 KB ↓</a></li><li><strong>v1.0.6</strong><span>支持暂停今日学习，暂停或结束时忽略最后一段休息</span><a href="downloads/StudyRounds-1.0.6-macOS-arm64.zip" download aria-label="下载 v1.0.6 Mac 版，699 KB">下载 · 699 KB ↓</a></li><li><strong>v1.0.5</strong><span>手动记录可以展开或收起</span><a href="downloads/StudyRounds-1.0.5-macOS-arm64.zip" download aria-label="下载 v1.0.5 Mac 版，675 KB">下载 · 675 KB ↓</a></li><li><strong>v1.0.4</strong><span>新增「结束今日学习」和每日总结</span><a href="downloads/StudyRounds-1.0.4-macOS-arm64.zip" download aria-label="下载 v1.0.4 Mac 版，656 KB">下载 · 656 KB ↓</a></li><li><strong>v1.0.3</strong><span>自动记录两轮学习之间的休息</span><a href="downloads/StudyRounds-1.0.3-macOS-arm64.zip" download aria-label="下载 v1.0.3 Mac 版，593 KB">下载 · 593 KB ↓</a></li><li><strong>v1.0.2</strong><span>开始学习后自动最小化，后台继续计时</span><a href="downloads/StudyRounds-1.0.2-macOS-arm64.zip" download aria-label="下载 v1.0.2 Mac 版，565 KB">下载 · 565 KB ↓</a></li><li><strong>v1.0.1</strong><span>新增走神扣时，每次少算 5 分钟</span><a href="downloads/StudyRounds-1.0.1-macOS-arm64.zip" download aria-label="下载 v1.0.1 Mac 版，560 KB">下载 · 560 KB ↓</a></li><li><strong>v1.0.0</strong><span>首版，支持学习计时、手动补记和导出记录</span><a href="downloads/StudyRounds-1.0.0-macOS-arm64.zip" download aria-label="下载 v1.0.0 Mac 版，403 KB">下载 · 403 KB ↓</a></li></ul>
+<a href="downloads/SHA256SUMS.txt">查看全部安装包的 SHA-256 校验值 ↗</a>
 </section>
 <section id="faq" class="inside faq"><h2>常见问题</h2>
 <div><details id="install"><summary>我的 Mac 能安装吗？</summary>
 <p>支持搭载 Apple 芯片（M 系列）、运行 macOS 14 或更高版本的 Mac。暂不支持 Intel Mac、iPhone 或 Windows。</p>
-<p>下载并解压 ZIP，将「学习计时」拖入「应用程序」。当前版本未使用 Apple Developer ID 签名，也未经过 Apple 公证，macOS 可能会阻止打开。<a href="SHA256SUMS.txt">查看安装包 SHA-256 校验值</a></p></details>
+<p>下载并解压 ZIP，将「学习计时」拖入「应用程序」。当前版本未使用 Apple Developer ID 签名，也未经过 Apple 公证，macOS 可能会阻止打开。<a href="downloads/SHA256SUMS.txt">查看安装包 SHA-256 校验值</a></p></details>
 <details><summary>中途暂停，最后那段休息会算进去吗？</summary><p>只统计两轮学习之间已经完成的休息。休息时点「暂停今日学习」或「结束今日学习」，这段休息整段不计。暂停期间也不会累积学习或休息时长。</p></details>
 <details><summary>忘记点开始，或者点错了走神怎么办？</summary><p>展开「手动记录」，输入 930 和 1045 就能补记早上 9 点半到 10 点 45 分的学习。计时中误点了走神，可以点「撤销」。已经保存的记录也可以编辑。</p></details>
 <details><summary>在哪里回看和备份记录？</summary><p>打开「历史记录」即可按日期回看。数据保存在当前 Mac 上，无需注册。点「导出全部记录」可以把明细存成 CSV 表格。</p></details>
 </div></section>
 <footer class="container"><a href="https://github.com/2587222854-source/StudyRounds">学习计时 · GitHub ↗</a><a href="#home">回到顶部 ↑</a></footer>
-<dialog aria-label="学习计时演示"><div class="top"><strong>学习计时 · Mac 版演示</strong><button id="closeVideo">关闭 ×</button></div><video controls preload="none" playsinline src="demo.mp4" aria-label="学习计时操作演示，附中文字幕"></video></dialog>
+<dialog aria-label="学习计时演示"><div class="top"><strong>学习计时 · Mac 版演示</strong><button id="closeVideo">关闭 ×</button></div><video controls preload="none" playsinline src="assets/demo.mp4" aria-label="学习计时操作演示，附中文字幕"></video></dialog>
 <script>
 const box=document.querySelector('dialog'), video=box.querySelector('video');
 document.querySelector('#watch').onclick=()=>{box.showModal();video.play().catch(()=>{})};
