@@ -1,11 +1,27 @@
 <p align="center"><img src="./icon.png" width="104" alt="学习计时图标"></p>
 <h1 align="center">学习计时 · StudyRounds</h1>
 <p align="center">每轮学了多久，中间休息了多久，今天一共学了多久。</p>
-<p align="center"><strong><a href="https://github.com/2587222854-source/StudyRounds/raw/refs/heads/main/StudyRounds-1.7-macOS-arm64.zip">下载 Mac 版 v1.7（ZIP · 712 KB）</a></strong>　·　<a href="https://2587222854-source.github.io/StudyRounds/">打开介绍页，观看 33 秒演示</a>　·　<a href="./SHA256SUMS.txt">核对 SHA-256</a></p>
+<p align="center"><strong><a href="https://github.com/2587222854-source/StudyRounds/raw/refs/heads/main/StudyRounds-1.7-macOS-arm64.zip">下载 Mac 版 v1.7（ZIP · 712 KB）</a></strong>　·　<a href="https://2587222854-source.github.io/StudyRounds/">打开介绍页，观看 33 秒演示</a>　·　<a href="./SHA256SUMS.txt">核对 SHA-256</a>　·　<a href="#versions">全部版本</a></p>
 
 仅适用于 **Apple 芯片（M 系列）和 macOS 14 或更高版本**。此版本尚未使用 Apple Developer ID 签名，也未经过 Apple 公证，macOS 可能阻止打开。
 
 ![两轮学习示例，第一轮计入 30 分钟，休息 8 分钟，第二轮计入 45 分钟](./preview.png)
+
+<a id="versions"></a>
+## 全部版本
+
+| Mac 版 | 主要更新 | 安装包 |
+| --- | --- | ---: |
+| **v1.7 · 最新** | 将「今天」和日期选择放进「历史记录」 | [下载 ZIP · 712 KB](https://github.com/2587222854-source/StudyRounds/raw/refs/heads/main/StudyRounds-1.7-macOS-arm64.zip) |
+| **v1.6** | 支持暂停今日学习，暂停或结束时忽略最后一段休息 | [下载 ZIP · 699 KB](https://github.com/2587222854-source/StudyRounds/raw/refs/heads/main/StudyRounds-1.6-macOS-arm64.zip) |
+| **v1.5** | 手动记录可以展开或收起 | [下载 ZIP · 675 KB](https://github.com/2587222854-source/StudyRounds/raw/refs/heads/main/StudyRounds-1.5-macOS-arm64.zip) |
+| **v1.4** | 新增「结束今日学习」和每日总结 | [下载 ZIP · 656 KB](https://github.com/2587222854-source/StudyRounds/raw/refs/heads/main/StudyRounds-1.4-macOS-arm64.zip) |
+| **v1.3** | 自动记录两轮学习之间的休息 | [下载 ZIP · 593 KB](https://github.com/2587222854-source/StudyRounds/raw/refs/heads/main/StudyRounds-1.3-macOS-arm64.zip) |
+| **v1.2** | 开始学习后自动最小化，后台继续计时 | [下载 ZIP · 565 KB](https://github.com/2587222854-source/StudyRounds/raw/refs/heads/main/StudyRounds-1.2-macOS-arm64.zip) |
+| **v1.1** | 新增走神扣时，每次少算 5 分钟 | [下载 ZIP · 560 KB](https://github.com/2587222854-source/StudyRounds/raw/refs/heads/main/StudyRounds-1.1-macOS-arm64.zip) |
+| **v1.0** | 首版，支持学习计时、手动补记和导出记录 | [下载 ZIP · 403 KB](https://github.com/2587222854-source/StudyRounds/raw/refs/heads/main/StudyRounds-1.0-macOS-arm64.zip) |
+
+所有版本均适用于 Apple 芯片和 macOS 14 及以上系统。各版本共用本机记录，旧版可能无法保留新版新增的数据。降级前请先退出应用，备份「资源库」内的 Application Support/StudyRoundsLocal 文件夹。
 
 ## 坐了 88 分钟，实际学了多久？
 

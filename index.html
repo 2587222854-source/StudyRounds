@@ -68,12 +68,14 @@ dialog::backdrop{background:#071f26d9}
 dialog .top{padding:12px 17px}dialog button{font-size:15px;padding:3px 10px;background:#ffffff20;border-radius:7px}video{display:block;width:100%;max-height:74vh;aspect-ratio:16/9;background:#071f26}
 @media(max-width:990px){main{grid-template-columns:1fr;padding:56px 0 74px;gap:54px}.copy{text-align:center}.lead{max-width:26em;padding:0;margin:auto}.label,.actions{justify-content:center}.copy .label:before{display:none}h1{font-size:54px}.show{max-width:710px;margin:auto}.faq{display:block}#example .label{justify-content:flex-start}.show:after{width:84%;left:8%}}
 @media(max-width:680px){header{height:70px}.brand{font-size:18px;gap:4px}.brand img{width:42px}nav{gap:18px;font-size:14px}main{padding:43px 0 54px;gap:38px}h1{font-size:clamp(36px,10.9vw,51px);margin:15px 0}.lead{font-size:16px;max-width:21em}.actions{gap:16px;margin:22px 0 12px}.btn,.play{min-height:48px;font-size:15px;gap:6px}.btn{padding:0 15px}.window{border-radius:9px}.dots{gap:3px}.notice{font-size:12px}#example,.faq{padding:49px 0}.steps{display:block}.steps div{margin-top:24px}.steps b{margin-top:0}.inside>.top{display:block}.total{margin-top:18px}.bar{margin-top:15px;height:13px}summary{font-size:16px}footer{font-size:12px}details p{font-size:15px}}
+#versions{padding:72px 0 0}#versions h2{margin:0 0 12px}#versions p{color:var(--muted);font-size:15px;overflow-wrap:anywhere}#versions ul{margin:25px 0 12px;padding:0;list-style:none}#versions li{display:grid;grid-template-columns:134px 1fr 150px;gap:18px;align-items:center;border-bottom:1px solid #d3dedb;padding:17px 0}#versions li:first-child strong{color:var(--sea)}#versions a{color:var(--sea);font-weight:600;font-size:15px}#versions a:hover{text-decoration:underline}#versions li a{justify-self:end}#versions li span{color:var(--muted)}
+@media(max-width:740px){#versions{padding-top:45px}#versions li{grid-template-columns:1fr auto;gap:5px 0}#versions li span{grid-column:1/-1;grid-row:2;font-size:15px}#versions a{font-size:14px}nav{gap:14px}.notice{max-width:100%}}
 </style>
 </head>
 <body id="home">
 <header class="container">
 <a class="brand" href="#home"><img src="icon.png" alt="">学习计时</a>
-<nav><a href="#example">计时示例</a><a href="#faq">常见问题</a></nav>
+<nav><a href="#versions">全部版本</a><a href="#faq">常见问题</a></nav>
 </header>
 <div class="hero">
 <main class="container">
@@ -85,7 +87,7 @@ dialog .top{padding:12px 17px}dialog button{font-size:15px;padding:3px 10px;back
 <a class="btn" download href="StudyRounds-1.7-macOS-arm64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a>
 <button class="play" id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>看 33 秒演示</button>
 </div>
-<p class="notice">Apple 芯片（M 系列） · macOS 14 及以上 · ZIP 712 KB<br>此版本未经 Apple 公证，系统可能阻止打开。<a href="#install">安装说明</a></p>
+<p class="notice">Apple 芯片（M 系列） · macOS 14 及以上 · ZIP 712 KB<br>此版本未经 Apple 公证，系统可能阻止打开。<a href="#install">安装说明</a>　<a href="#versions">历史版本</a></p>
 </div>
 <figure class="show"><div class="window"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><img src="preview.png" width="4040" height="2760" style="height:auto" alt="学习计时的示例记录，今日学习 1 小时 15 分钟，完成 2 轮，休息 8 分钟。"></div></figure>
 </main></div>
@@ -98,6 +100,11 @@ dialog .top{padding:12px 17px}dialog button{font-size:15px;padding:3px 10px;back
 <div><time>09:43 – 10:28</time><b>第二轮，计入 45 分钟</b>点「结束今日学习」，查看两轮合计、休息时长和走神次数。</div>
 </div>
 </div></section>
+<section class="inside" id="versions">
+<h2>全部版本</h2><p>所有版本均适用于 Apple 芯片和 macOS 14 及以上系统。各版本共用本机记录，旧版可能无法保留新版新增的数据。降级前请先退出应用，备份「资源库」内的 Application Support/StudyRoundsLocal 文件夹。</p>
+<ul><li><strong>v1.7 · 最新</strong><span>将「今天」和日期选择放进「历史记录」</span><a href="StudyRounds-1.7-macOS-arm64.zip" download aria-label="下载 v1.7 Mac 版，712 KB">下载 · 712 KB ↓</a></li><li><strong>v1.6</strong><span>支持暂停今日学习，暂停或结束时忽略最后一段休息</span><a href="StudyRounds-1.6-macOS-arm64.zip" download aria-label="下载 v1.6 Mac 版，699 KB">下载 · 699 KB ↓</a></li><li><strong>v1.5</strong><span>手动记录可以展开或收起</span><a href="StudyRounds-1.5-macOS-arm64.zip" download aria-label="下载 v1.5 Mac 版，675 KB">下载 · 675 KB ↓</a></li><li><strong>v1.4</strong><span>新增「结束今日学习」和每日总结</span><a href="StudyRounds-1.4-macOS-arm64.zip" download aria-label="下载 v1.4 Mac 版，656 KB">下载 · 656 KB ↓</a></li><li><strong>v1.3</strong><span>自动记录两轮学习之间的休息</span><a href="StudyRounds-1.3-macOS-arm64.zip" download aria-label="下载 v1.3 Mac 版，593 KB">下载 · 593 KB ↓</a></li><li><strong>v1.2</strong><span>开始学习后自动最小化，后台继续计时</span><a href="StudyRounds-1.2-macOS-arm64.zip" download aria-label="下载 v1.2 Mac 版，565 KB">下载 · 565 KB ↓</a></li><li><strong>v1.1</strong><span>新增走神扣时，每次少算 5 分钟</span><a href="StudyRounds-1.1-macOS-arm64.zip" download aria-label="下载 v1.1 Mac 版，560 KB">下载 · 560 KB ↓</a></li><li><strong>v1.0</strong><span>首版，支持学习计时、手动补记和导出记录</span><a href="StudyRounds-1.0-macOS-arm64.zip" download aria-label="下载 v1.0 Mac 版，403 KB">下载 · 403 KB ↓</a></li></ul>
+<a href="SHA256SUMS.txt">查看全部安装包的 SHA-256 校验值 ↗</a>
+</section>
 <section id="faq" class="inside faq"><h2>常见问题</h2>
 <div><details id="install"><summary>我的 Mac 能安装吗？</summary>
 <p>支持搭载 Apple 芯片（M 系列）、运行 macOS 14 或更高版本的 Mac。暂不支持 Intel Mac、iPhone 或 Windows。</p>
