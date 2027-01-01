@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学习计时 · Mac 版下载</title>
+<meta name="description" content="在 Mac 上记录每轮学习、自动计算休息间隔，扣除走神时间，查看每日总结和每周记录。">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142f39;--sea:#087268;--gold:#ffd072;--paper:#f7f9f5;--muted:#4c6268}
+body{margin:0;font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:none;background:none;color:inherit;padding:0}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #d98e00;outline-offset:4px}
+.container{width:min(1220px,89%);margin:auto}
+header,nav,.brand,.actions,.btn,.play,footer,.top,.label{display:flex;align-items:center}
+header,footer,.top{justify-content:space-between}
+header{height:88px;border-bottom:1px solid #19343e1c}
+.brand{font-size:21px;font-weight:730;gap:8px;letter-spacing:.035em}
+.brand img{width:51px;margin-left:-6px}
+nav{gap:32px;font-size:15px;font-weight:550}
+nav a:hover,.play:hover,details a,.notice a{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+.hero{overflow:hidden}
+main{display:grid;grid-template-columns:42% 58%;align-items:center;gap:0;padding:clamp(76px,7.6vw,120px) 0}
+.copy{z-index:1}
+.label{gap:10px;font-size:14px;letter-spacing:.045em;color:var(--sea);font-weight:600}
+.label::before{content:"";width:22px;height:3px;background:currentColor}
+h1,h2,p{margin:0}
+h1{font-size:clamp(43px,4.7vw,68px);line-height:1.21;letter-spacing:-.045em;margin:21px 0 23px;font-weight:780}
+em{color:var(--sea);font-style:normal}
+.lead{font-size:clamp(16px,1.33vw,19px);color:var(--muted);line-height:1.85;max-width:21em;padding-right:1em;text-wrap:pretty}
+.actions{gap:24px;flex-wrap:wrap;margin:34px 0 16px}
+.btn,.play{justify-content:center;gap:9px;font-size:16px;font-weight:650;min-height:54px}
+.btn{background:var(--ink);color:white;border-radius:14px;padding:0 23px;box-shadow:0 5px 12px #0d303520}
+.btn:hover{background:var(--sea)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn svg{color:var(--gold)}
+.notice{font-size:13px;line-height:1.85;color:var(--muted)}
+.show{position:relative;isolation:isolate;width:100%;margin:0}
+.show:before,.show:after{content:"";position:absolute;z-index:-1;border-radius:50%;aspect-ratio:1}
+.show:before{width:104%;top:50%;left:50%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#c4e4d9 48%,#deeee5 84%,transparent);opacity:.95}
+.show:after{width:91%;left:5%;top:50%;transform:translateY(-50%);background:repeating-conic-gradient(#559c905e 0 .35deg,transparent .35deg 3deg);mask:radial-gradient(closest-side,transparent 96%,black 96%)}
+.window{position:relative;background:linear-gradient(90deg,#142f39 25%,#f6f8f8 25%);overflow:hidden;border-radius:16px;box-shadow:0 26px 54px -15px #0a303a45,0 3px 12px #15354515;outline:1px solid #0f453d12}
+.window img{width:100%;display:block}
+.dots{display:flex;gap:5px;padding:1.5% 2% .35%}
+.dots i{width:1.45%;aspect-ratio:1;border-radius:50%;background:#ff6059}
+.dots i+i{background:#ffc44e}.dots i+i+i{background:#57c554}
+#example{background:var(--ink);padding:76px 0;color:#fff}
+.inside{width:min(1000px,86%);margin:auto}
+#example .label{color:#99d7ca}
+h2{font-size:clamp(27px,3vw,41px);line-height:1.35;letter-spacing:-.03em;margin:13px 0 0}
+.total{font-size:clamp(40px,5.7vw,74px);line-height:1.2;font-weight:650;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--gold)}
+.total small{font-size:18px;font-weight:500;margin-left:10px;letter-spacing:0}
+.bar{display:flex;height:19px;overflow:hidden;border-radius:7px;margin-top:43px;gap:3px}
+.bar span{background:#82d4bd;flex:30}.bar span:nth-child(2){background:repeating-linear-gradient(130deg,#d9a550 0 4px,var(--gold) 4px 8px);flex:5}.bar span:nth-child(3){background:#577581;flex:8}.bar span:last-child{flex:45}
+.steps{display:grid;grid-template-columns:35fr 18fr 35fr;gap:20px;margin-top:14px}
+.steps b{display:block;font-size:18px;margin:7px 0 3px;color:#f9fffe}
+.steps div{font-size:15px;color:#c5d6da}
+time{font-size:14px;font-variant-numeric:tabular-nums;color:#9ab6bd}
+.faq{padding:82px 0 86px;display:grid;grid-template-columns:32% 1fr;gap:5%}
+.faq h2{margin:4px 0 24px}
+details{border-bottom:1px solid #d3dedb}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:600;font-size:18px;cursor:pointer;list-style:none;padding:19px 0}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:24px;color:var(--sea);line-height:1}details[open] summary:after{content:"−"}
+details p{color:var(--muted);margin:0 0 18px}
+footer{border-top:1px solid #cedad7;padding:24px 0 34px;font-size:14px;color:var(--muted)}
+dialog{width:min(96vw,1050px);border:0;border-radius:18px;padding:0;background:#11333a;color:white}
+dialog::backdrop{background:#071f26d9}
+dialog .top{padding:12px 17px}dialog button{font-size:15px;padding:3px 10px;background:#ffffff20;border-radius:7px}video{display:block;width:100%;max-height:74vh;aspect-ratio:16/9;background:#071f26}
+@media(max-width:990px){main{grid-template-columns:1fr;padding:56px 0 74px;gap:54px}.copy{text-align:center}.lead{max-width:26em;padding:0;margin:auto}.label,.actions{justify-content:center}.copy .label:before{display:none}h1{font-size:54px}.show{max-width:710px;margin:auto}.faq{display:block}#example .label{justify-content:flex-start}.show:after{width:84%;left:8%}}
+@media(max-width:680px){header{height:70px}.brand{font-size:18px;gap:4px}.brand img{width:42px}nav{gap:18px;font-size:14px}main{padding:43px 0 54px;gap:38px}h1{font-size:clamp(36px,10.9vw,51px);margin:15px 0}.lead{font-size:16px;max-width:21em}.actions{gap:16px;margin:22px 0 12px}.btn,.play{min-height:48px;font-size:15px;gap:6px}.btn{padding:0 15px}.window{border-radius:9px}.dots{gap:3px}.notice{font-size:12px}#example,.faq{padding:49px 0}.steps{display:block}.steps div{margin-top:24px}.steps b{margin-top:0}.inside>.top{display:block}.total{margin-top:18px}.bar{margin-top:15px;height:13px}summary{font-size:16px}footer{font-size:12px}details p{font-size:15px}}
+</style>
+</head>
+<body id="home">
+<header class="container">
+<a class="brand" href="#home"><img src="icon.png" alt="">学习计时</a>
+<nav><a href="#example">计时示例</a><a href="#faq">常见问题</a></nav>
+</header>
+<div class="hero">
+<main class="container">
+<div class="copy">
+<div class="label">学习计时　/　Mac 版 1.7</div>
+<h1>今天，你真正<br><em>学了多久？</em></h1>
+<p class="lead">点一下开始，计时器就退到后台。每轮学了多久、休息了几分钟、走神扣了多少，收工时一眼看清。</p>
+<div class="actions">
+<a class="btn" download href="StudyRounds-1.7-macOS-arm64.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>下载 Mac 版</a>
+<button class="play" id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4Z" fill="currentColor" stroke="none"/></svg>看 33 秒演示</button>
+</div>
+<p class="notice">Apple 芯片（M 系列） · macOS 14 及以上 · ZIP 712 KB<br>此版本未经 Apple 公证，系统可能阻止打开。<a href="#install">安装说明</a></p>
+</div>
+<figure class="show"><div class="window"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><img src="preview.png" width="4040" height="2760" style="height:auto" alt="学习计时的示例记录，今日学习 1 小时 15 分钟，完成 2 轮，休息 8 分钟。"></div></figure>
+</main></div>
+<section id="example"><div class="inside">
+<div class="top"><div><div class="label">两轮学习示例</div><h2>坐了 88 分钟，学了多久？</h2></div><div class="total">75<small>分钟</small></div></div>
+<div class="bar" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+<div class="steps">
+<div><time>09:00 – 09:35</time><b>第一轮，计入 30 分钟</b>走神时点一次「走神 −5 分钟」。计时继续，结算时从 35 分钟里扣掉 5 分钟。</div>
+<div><time>09:35 – 09:43</time><b>休息 8 分钟</b>结束本轮后，自动记录休息时间。</div>
+<div><time>09:43 – 10:28</time><b>第二轮，计入 45 分钟</b>点「结束今日学习」，查看两轮合计、休息时长和走神次数。</div>
+</div>
+</div></section>
+<section id="faq" class="inside faq"><h2>常见问题</h2>
+<div><details id="install"><summary>我的 Mac 能安装吗？</summary>
+<p>支持搭载 Apple 芯片（M 系列）、运行 macOS 14 或更高版本的 Mac。暂不支持 Intel Mac、iPhone 或 Windows。</p>
+<p>下载并解压 ZIP，将「学习计时」拖入「应用程序」。当前版本未使用 Apple Developer ID 签名，也未经过 Apple 公证，macOS 可能会阻止打开。<a href="SHA256SUMS.txt">查看安装包 SHA-256 校验值</a></p></details>
+<details><summary>中途暂停，最后那段休息会算进去吗？</summary><p>只统计两轮学习之间已经完成的休息。休息时点「暂停今日学习」或「结束今日学习」，这段休息整段不计。暂停期间也不会累积学习或休息时长。</p></details>
+<details><summary>忘记点开始，或者点错了走神怎么办？</summary><p>展开「手动记录」，输入 930 和 1045 就能补记早上 9 点半到 10 点 45 分的学习。计时中误点了走神，可以点「撤销」。已经保存的记录也可以编辑。</p></details>
+<details><summary>在哪里回看和备份记录？</summary><p>打开「历史记录」即可按日期回看。数据保存在当前 Mac 上，无需注册。点「导出全部记录」可以把明细存成 CSV 表格。</p></details>
+</div></section>
+<footer class="container"><a href="https://github.com/2587222854-source/StudyRounds">学习计时 · GitHub ↗</a><a href="#home">回到顶部 ↑</a></footer>
+<dialog aria-label="学习计时演示"><div class="top"><strong>学习计时 · Mac 版演示</strong><button id="closeVideo">关闭 ×</button></div><video controls preload="none" playsinline src="demo.mp4" aria-label="学习计时操作演示，附中文字幕"></video></dialog>
+<script>
+const box=document.querySelector('dialog'), video=box.querySelector('video');
+document.querySelector('#watch').onclick=()=>{box.showModal();video.play().catch(()=>{})};
+document.querySelector('#closeVideo').onclick=()=>box.close();
+box.onclose=()=>video.pause();
+box.onclick=e=>{if(e.target===box)box.close()};
+const install=document.querySelector('#install');
+document.querySelector('a[href="#install"]').onclick=()=>install.open=true;
+if(location.hash==='#install')install.open=true;
+</script>
+</body></html>
