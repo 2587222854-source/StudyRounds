@@ -1,3 +1,4 @@
+4374f00533f6cdc9be3a5392a6a84d7b1d698d4e0cb16ffd8a178089ce856c7c  StudyRounds-1.0.8-macOS-Universal.zip
 5688e64a6982095db4202115845a4f412f7b6957099aef6a72f40323c9fd3f7b  StudyRounds-1.0.7-macOS-arm64.zip
 b685f8532802f5b13c8aad8340797262cc9ad0a7e6c03ef7ef675ab8251499f8  StudyRounds-1.0.6-macOS-arm64.zip
 5e94d2712c49add04693ec050253f3994a44bdb98fcb2f2123e2582f70bfc8ec  StudyRounds-1.0.5-macOS-arm64.zip
